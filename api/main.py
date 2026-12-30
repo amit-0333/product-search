@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import FastAPI
 from pydantic import BaseModel, Field, StringConstraints
 
+from src.monitor import timed_search
 from src.search import ProductSearch
 
 engine = {}
@@ -31,4 +32,5 @@ def health():
 
 @app.post("/search")
 def search(req: SearchRequest):
-    return {"results": engine["search"].search(req.query, req.k)}
+    return {"results": timed_search(engine["search"], req.query, req.k,
+                                    os.getenv("LOG_PATH", "logs.jsonl"))}
