@@ -1,0 +1,4 @@
+__pycache__/
+*.parquet
+*.faiss
+more_data/
