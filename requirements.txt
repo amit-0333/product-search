@@ -1,0 +1,9 @@
+sentence-transformers==6.3.0
+peft==0.22.0
+faiss-cpu
+pandas
+pyarrow
+fastapi
+uvicorn
+httpx
+pytest
